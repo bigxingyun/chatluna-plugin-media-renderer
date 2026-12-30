@@ -1,0 +1,79 @@
+{
+  "name": "chatluna-plugin-media-renderer",
+  "version": "0.2.0",
+  "description": "ChatLuna v2 Media Core 的 HTML 与 Markdown 截图后端",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bigxingyun/chatluna-plugin-media-renderer.git"
+  },
+  "keywords": [
+    "chatluna-plugin",
+    "cordis",
+    "markdown",
+    "screenshot"
+  ],
+  "type": "module",
+  "main": "./lib/index.js",
+  "types": "./lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "docs"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "cordis": {
+    "description": {
+      "zh": "通过 Media Core 将 HTML 和 Markdown 渲染为 PNG",
+      "en": "Render HTML and Markdown as PNG through Media Core"
+    },
+    "service": {
+      "optional": [
+        "media_core_backend"
+      ]
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepack": "tsc -p tsconfig.json",
+    "test": "tsc -p tsconfig.json && node --test tests/*.test.mjs",
+    "test:host": "node tests/host.mjs"
+  },
+  "peerDependencies": {
+    "chatluna": "^2.0.0-alpha.0",
+    "cordis": "^4.0.0-rc.12",
+    "chatluna-plugin-media-core": "^0.2.0"
+  },
+  "peerDependenciesMeta": {
+    "chatluna": {
+      "optional": true
+    },
+    "cordis": {
+      "optional": true
+    },
+    "chatluna-plugin-media-core": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "puppeteer-core": "26.3.0",
+    "markdown-it": "15.3.0",
+    "parse5": "8.1.1",
+    "image-size": "^2.0.2",
+    "schemastery": "^3.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24",
+    "cordis": "4.0.0-rc.12",
+    "typescript": "~5.9.3",
+    "prettier": "^3.7.0"
+  }
+}
